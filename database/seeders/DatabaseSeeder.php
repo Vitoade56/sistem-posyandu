@@ -21,5 +21,11 @@ class DatabaseSeeder extends Seeder
             'name' => 'Test User',
             'email' => 'test@example.com',
         ]);
+
+        $this->call([
+        ChildSeeder::class,
+        // Seeder anggota lain dipanggil SETELAH ChildSeeder,
+        // karena data mereka butuh child_id yang sudah ada.
+        ]);
     }
 }
