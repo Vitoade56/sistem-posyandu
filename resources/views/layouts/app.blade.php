@@ -10,6 +10,11 @@
     <nav class="navbar navbar-dark bg-primary mb-4">
         <div class="container">
             <a class="navbar-brand" href="{{ route('children.index') }}">Posyandu – Data Balita</a>
+            <div class="navbar-nav flex-row gap-3 me-auto ms-4">
+                <a class="nav-link {{ request()->routeIs('children.*') ? 'active' : '' }}" href="{{ route('children.index') }}">Balita</a>
+                <a class="nav-link {{ request()->routeIs('growth-records.dashboard') ? 'active' : '' }}" href="{{ route('growth-records.dashboard') }}">Dashboard Gizi</a>
+                <a class="nav-link {{ request()->routeIs('growth-records.index', 'growth-records.create', 'growth-records.edit', 'growth-records.show', 'growth-records.history') ? 'active' : '' }}" href="{{ route('growth-records.index') }}">Pemeriksaan</a>
+            </div>
         </div>
     </nav>
 
@@ -25,5 +30,6 @@
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    @stack('scripts')
 </body>
 </html>
