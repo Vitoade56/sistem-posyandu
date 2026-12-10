@@ -42,9 +42,4 @@ class Child extends Model
     {
         return $this->gender === 'L' ? 'Laki-laki' : 'Perempuan';
     }
-
-    public function immunizations()
-    {
-        return $this->hasMany(Immunization::class);
-    }
 }
