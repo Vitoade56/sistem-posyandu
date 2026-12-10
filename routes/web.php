@@ -10,3 +10,9 @@ Route::get('/', function () {
 
 Route::get('/', fn () => redirect()->route('children.index'));
 Route::resource('children', ChildController::class);
+// ---- Monitoring Gizi Balita (Anggota 2) ----
+Route::prefix('gizi')->group(function () {
+    Route::get('/dashboard', [\App\Http\Controllers\GrowthRecordController::class, 'dashboard'])->name('growth-records.dashboard');
+    Route::get('/children/{child}/history', [\App\Http\Controllers\GrowthRecordController::class, 'history'])->name('growth-records.history');
+    Route::resource('growth-records', \App\Http\Controllers\GrowthRecordController::class);
+});
