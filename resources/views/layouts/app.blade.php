@@ -14,6 +14,7 @@
                 <a class="nav-link {{ request()->routeIs('children.*') ? 'active' : '' }}" href="{{ route('children.index') }}">Balita</a>
                 <a class="nav-link {{ request()->routeIs('growth-records.dashboard') ? 'active' : '' }}" href="{{ route('growth-records.dashboard') }}">Dashboard Gizi</a>
                 <a class="nav-link {{ request()->routeIs('growth-records.index', 'growth-records.create', 'growth-records.edit', 'growth-records.show', 'growth-records.history') ? 'active' : '' }}" href="{{ route('growth-records.index') }}">Pemeriksaan</a>
+                <a class="nav-link {{ request()->routeIs('immunizations.*') ? 'active' : '' }}" href="{{ route('immunizations.index') }}">Imunisasi</a>
             </div>
         </div>
     </nav>
