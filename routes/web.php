@@ -2,11 +2,15 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ChildController;
+use App\Http\Controllers\ImmunizationController;
 
+// Halaman utama
 Route::get('/', function () {
-
-    return view('welcome');
+    return redirect()->route('children.index');
 });
 
-Route::get('/', fn () => redirect()->route('children.index'));
+// CRUD Data Balita
 Route::resource('children', ChildController::class);
+
+// CRUD Data Imunisasi
+Route::resource('immunizations', ImmunizationController::class);
