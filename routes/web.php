@@ -9,9 +9,9 @@ Route::get('/', function () {
     return redirect()->route('children.index');
 });
 
-fitur-balita
-Route::get('/', fn () => redirect()->route('children.index'));
-Route::resource('children', ChildController::class);
+
+
+
 // ---- Monitoring Gizi Balita (Anggota 2) ----
 Route::prefix('gizi')->group(function () {
     Route::get('/dashboard', [\App\Http\Controllers\GrowthRecordController::class, 'dashboard'])->name('growth-records.dashboard');
@@ -24,4 +24,4 @@ Route::resource('children', ChildController::class);
 
 // CRUD Data Imunisasi
 Route::resource('immunizations', ImmunizationController::class);
-dev
+
