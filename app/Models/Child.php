@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Child extends Model
 {
+    use \App\Models\Concerns\HasGrowthRecords;
+
     protected $fillable = [
         'nik',
         'name',
