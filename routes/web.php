@@ -4,24 +4,39 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ChildController;
 use App\Http\Controllers\ImmunizationController;
 use App\Http\Controllers\ConsultationController;
+use App\Http\Controllers\AuthController;
 
-// Halaman utama
-Route::get('/', function () {
-    return redirect()->route('children.index');
+// ---- Authentication ----
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->name('login.process');
 });
 
-// ---- Monitoring Gizi Balita (Anggota 2) ----
-Route::prefix('gizi')->group(function () {
-    Route::get('/dashboard', [\App\Http\Controllers\GrowthRecordController::class, 'dashboard'])->name('growth-records.dashboard');
-    Route::get('/children/{child}/history', [\App\Http\Controllers\GrowthRecordController::class, 'history'])->name('growth-records.history');
-    Route::resource('growth-records', \App\Http\Controllers\GrowthRecordController::class);
+Route::post('/logout', [AuthController::class, 'logout'])
+    ->middleware('auth')
+    ->name('logout');
+
+// ---- Halaman yang membutuhkan login ----
+Route::middleware('auth')->group(function () {
+
+    // Halaman utama
+    Route::get('/', function () {
+        return redirect()->route('children.index');
+    });
+
+    // ---- Monitoring Gizi Balita ----
+    Route::prefix('gizi')->group(function () {
+        Route::get('/dashboard', [\App\Http\Controllers\GrowthRecordController::class, 'dashboard'])->name('growth-records.dashboard');
+        Route::get('/children/{child}/history', [\App\Http\Controllers\GrowthRecordController::class, 'history'])->name('growth-records.history');
+        Route::resource('growth-records', \App\Http\Controllers\GrowthRecordController::class);
+    });
+
+    // CRUD Data Balita
+    Route::resource('children', ChildController::class);
+
+    // CRUD Data Imunisasi
+    Route::resource('immunizations', ImmunizationController::class);
+
+    // ---- Konsultasi Bidan ----
+    Route::resource('consultations', ConsultationController::class);
 });
-
-// CRUD Data Balita
-Route::resource('children', ChildController::class);
-
-// CRUD Data Imunisasi
-Route::resource('immunizations', ImmunizationController::class);
-
-// ---- Konsultasi Bidan (Anggota 4) ----
-Route::resource('consultations', ConsultationController::class);
