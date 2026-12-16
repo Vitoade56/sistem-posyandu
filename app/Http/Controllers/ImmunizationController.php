@@ -10,12 +10,31 @@ use Illuminate\Validation\Rule;
 class ImmunizationController extends Controller
 {
     /**
-     * Menampilkan daftar imunisasi.
+     * Menampilkan daftar imunisasi dan statistik.
      */
     public function index(Request $request)
     {
-        $query = Immunization::with('child')
-            ->latest();
+        // Statistik imunisasi selesai
+        $totalCompleted = Immunization::where('status', 'completed')->count();
+
+        // Statistik imunisasi terjadwal
+        $totalScheduled = Immunization::where('status', 'scheduled')->count();
+
+        // Statistik imunisasi terlambat
+        $totalOverdue = Immunization::where('status', 'scheduled')
+            ->whereDate('scheduled_date', '<', now()->toDateString())
+            ->count();
+
+        // Pengingat imunisasi 7 hari ke depan
+        $upcomingImmunizations = Immunization::with('child')
+            ->where('status', 'scheduled')
+            ->whereDate('scheduled_date', '>=', now()->toDateString())
+            ->whereDate('scheduled_date', '<=', now()->addDays(7)->toDateString())
+            ->orderBy('scheduled_date')
+            ->get();
+
+        // Mengambil data imunisasi
+        $query = Immunization::with('child')->latest();
 
         // Pencarian nama balita atau vaksin
         if ($request->filled('search')) {
@@ -36,7 +55,13 @@ class ImmunizationController extends Controller
 
         $immunizations = $query->paginate(10)->withQueryString();
 
-        return view('immunizations.index', compact('immunizations'));
+        return view('immunizations.index', compact(
+            'immunizations',
+            'totalCompleted',
+            'totalScheduled',
+            'totalOverdue',
+            'upcomingImmunizations'
+        ));
     }
 
     /**
