@@ -25,3 +25,6 @@ Route::resource('children', ChildController::class);
 // CRUD Data Imunisasi
 Route::resource('immunizations', ImmunizationController::class);
 
+
+// ---- Dashboard utama (Anggota 4 + Anggota 1) ----
+Route::get('/beranda', \App\Http\Controllers\MainDashboardController::class)->name('main-dashboard');
