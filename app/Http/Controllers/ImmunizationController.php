@@ -14,18 +14,14 @@ class ImmunizationController extends Controller
      */
     public function index(Request $request)
     {
-        // Statistik imunisasi selesai
         $totalCompleted = Immunization::where('status', 'completed')->count();
 
-        // Statistik imunisasi terjadwal
         $totalScheduled = Immunization::where('status', 'scheduled')->count();
 
-        // Statistik imunisasi terlambat
         $totalOverdue = Immunization::where('status', 'scheduled')
             ->whereDate('scheduled_date', '<', now()->toDateString())
             ->count();
 
-        // Pengingat imunisasi 7 hari ke depan
         $upcomingImmunizations = Immunization::with('child')
             ->where('status', 'scheduled')
             ->whereDate('scheduled_date', '>=', now()->toDateString())
@@ -33,10 +29,8 @@ class ImmunizationController extends Controller
             ->orderBy('scheduled_date')
             ->get();
 
-        // Mengambil data imunisasi
         $query = Immunization::with('child')->latest();
 
-        // Pencarian nama balita atau vaksin
         if ($request->filled('search')) {
             $search = $request->search;
 
@@ -48,7 +42,6 @@ class ImmunizationController extends Controller
             });
         }
 
-        // Filter status
         if ($request->filled('status')) {
             $query->where('status', $request->status);
         }
@@ -111,7 +104,14 @@ class ImmunizationController extends Controller
     {
         $immunization->load('child');
 
-        return view('immunizations.show', compact('immunization'));
+        $history = Immunization::where('child_id', $immunization->child_id)
+            ->orderBy('scheduled_date')
+            ->get();
+
+        return view('immunizations.show', compact(
+            'immunization',
+            'history'
+        ));
     }
 
     /**
