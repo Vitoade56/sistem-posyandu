@@ -1,3 +1,4 @@
+
 @extends('layouts.app')
 
 @section('title', 'Tambah Imunisasi')
@@ -10,24 +11,22 @@
 
 <div class="card shadow-sm">
     <div class="card-body">
-
         <form action="{{ route('immunizations.store') }}" method="POST">
             @csrf
 
             <div class="mb-3">
                 <label for="child_id" class="form-label">Nama Balita</label>
                 <select name="child_id" id="child_id"
-                        class="form-select @error('child_id') is-invalid @enderror" required>
+                        class="form-select @error('child_id') is-invalid @enderror"
+                        required>
                     <option value="">-- Pilih Balita --</option>
-
                     @foreach ($children as $child)
                         <option value="{{ $child->id }}"
-                            {{ old('child_id') == $child->id ? 'selected' : '' }}>
+                            @selected(old('child_id') == $child->id)>
                             {{ $child->name }} - {{ $child->nik }}
                         </option>
                     @endforeach
                 </select>
-
                 @error('child_id')
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
@@ -35,11 +34,26 @@
 
             <div class="mb-3">
                 <label for="vaccine_name" class="form-label">Nama Vaksin</label>
-                <input type="text" name="vaccine_name" id="vaccine_name"
-                       class="form-control @error('vaccine_name') is-invalid @enderror"
-                       value="{{ old('vaccine_name') }}"
-                       placeholder="Contoh: BCG, Polio, DPT" required>
-
+                <select name="vaccine_name" id="vaccine_name"
+                        class="form-select @error('vaccine_name') is-invalid @enderror"
+                        required>
+                    <option value="">-- Pilih Vaksin --</option>
+                    @foreach ([
+                        'Hepatitis B',
+                        'BCG',
+                        'Polio',
+                        'DPT-HB-Hib',
+                        'PCV',
+                        'Rotavirus',
+                        'IPV',
+                        'MR'
+                    ] as $vaccine)
+                        <option value="{{ $vaccine }}"
+                            @selected(old('vaccine_name') == $vaccine)>
+                            {{ $vaccine }}
+                        </option>
+                    @endforeach
+                </select>
                 @error('vaccine_name')
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
@@ -51,7 +65,6 @@
                        class="form-control @error('dose_number') is-invalid @enderror"
                        value="{{ old('dose_number', 1) }}"
                        min="1" max="255" required>
-
                 @error('dose_number')
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
@@ -62,7 +75,6 @@
                 <input type="date" name="scheduled_date" id="scheduled_date"
                        class="form-control @error('scheduled_date') is-invalid @enderror"
                        value="{{ old('scheduled_date') }}" required>
-
                 @error('scheduled_date')
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
@@ -73,7 +85,6 @@
                 <input type="date" name="given_date" id="given_date"
                        class="form-control @error('given_date') is-invalid @enderror"
                        value="{{ old('given_date') }}">
-
                 @error('given_date')
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
@@ -82,18 +93,18 @@
             <div class="mb-3">
                 <label for="status" class="form-label">Status Imunisasi</label>
                 <select name="status" id="status"
-                        class="form-select @error('status') is-invalid @enderror" required>
-                    <option value="scheduled" {{ old('status', 'scheduled') == 'scheduled' ? 'selected' : '' }}>
+                        class="form-select @error('status') is-invalid @enderror"
+                        required>
+                    <option value="scheduled" @selected(old('status', 'scheduled') == 'scheduled')>
                         Terjadwal
                     </option>
-                    <option value="completed" {{ old('status') == 'completed' ? 'selected' : '' }}>
+                    <option value="completed" @selected(old('status') == 'completed')>
                         Selesai
                     </option>
-                    <option value="missed" {{ old('status') == 'missed' ? 'selected' : '' }}>
+                    <option value="missed" @selected(old('status') == 'missed')>
                         Terlewat
                     </option>
                 </select>
-
                 @error('status')
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
@@ -104,7 +115,6 @@
                 <textarea name="notes" id="notes" rows="3"
                           class="form-control @error('notes') is-invalid @enderror"
                           placeholder="Masukkan catatan tambahan...">{{ old('notes') }}</textarea>
-
                 @error('notes')
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
@@ -114,14 +124,10 @@
                 <button type="submit" class="btn btn-primary">
                     Simpan Data
                 </button>
-
                 <a href="{{ route('immunizations.index') }}"
-                   class="btn btn-secondary">
-                    Kembali
-                </a>
+                   class="btn btn-secondary">Kembali</a>
             </div>
         </form>
-
     </div>
 </div>
 @endsection
