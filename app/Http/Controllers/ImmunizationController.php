@@ -84,7 +84,12 @@ class ImmunizationController extends Controller
             'vaccine_name' => ['required', 'string', 'max:255'],
             'dose_number' => ['required', 'integer', 'min:1', 'max:255'],
             'scheduled_date' => ['required', 'date'],
-            'given_date' => ['nullable', 'date'],
+            'given_date' => [
+                'nullable',
+                'date',
+                'required_if:status,completed',
+                'after_or_equal:scheduled_date',
+            ],
             'status' => [
                 'required',
                 Rule::in(['scheduled', 'completed', 'missed']),
@@ -132,7 +137,12 @@ class ImmunizationController extends Controller
             'vaccine_name' => ['required', 'string', 'max:255'],
             'dose_number' => ['required', 'integer', 'min:1', 'max:255'],
             'scheduled_date' => ['required', 'date'],
-            'given_date' => ['nullable', 'date'],
+            'given_date' => [
+                'nullable',
+                'date',
+                'required_if:status,completed',
+                'after_or_equal:scheduled_date',
+            ],
             'status' => [
                 'required',
                 Rule::in(['scheduled', 'completed', 'missed']),
