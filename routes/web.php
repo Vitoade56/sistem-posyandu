@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ChildController;
@@ -36,6 +36,10 @@ Route::middleware('auth')->group(function () {
 
     // CRUD Data Imunisasi
     Route::resource('immunizations', ImmunizationController::class);
+
+    // ---- Dashboard Utama ----
+    Route::get('/beranda', \App\Http\Controllers\MainDashboardController::class)
+        ->name('main-dashboard');
 
     // ---- Konsultasi Bidan ----
     Route::resource('consultations', ConsultationController::class);
