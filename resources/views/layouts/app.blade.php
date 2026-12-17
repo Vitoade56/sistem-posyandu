@@ -10,15 +10,7 @@
 
     <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
         <div class="container">
-
-            <a class="navbar-brand" href="{{ route('children.index') }}">Posyandu – Data Balita</a>
-            <div class="navbar-nav flex-row gap-3 me-auto ms-4">
-                <a class="nav-link {{ request()->routeIs('main-dashboard') ? 'active' : '' }}" href="{{ route('main-dashboard') }}">Beranda</a>
-                <a class="nav-link {{ request()->routeIs('children.*') ? 'active' : '' }}" href="{{ route('children.index') }}">Balita</a>
-                <a class="nav-link {{ request()->routeIs('growth-records.dashboard') ? 'active' : '' }}" href="{{ route('growth-records.dashboard') }}">Dashboard Gizi</a>
-                <a class="nav-link {{ request()->routeIs('growth-records.index', 'growth-records.create', 'growth-records.edit', 'growth-records.show', 'growth-records.history') ? 'active' : '' }}" href="{{ route('growth-records.index') }}">Pemeriksaan</a>
-                <a class="nav-link {{ request()->routeIs('immunizations.*') ? 'active' : '' }}" href="{{ route('immunizations.index') }}">Imunisasi</a>
-                <a class="navbar-brand" href="{{ route('children.index') }}">
+            <a class="navbar-brand" href="{{ route('children.index') }}">
                 PosyanduCare
             </a>
 
@@ -29,6 +21,9 @@
 
             <div class="collapse navbar-collapse" id="navbarMenu">
                 <div class="navbar-nav me-auto gap-lg-2">
+                    <a class="nav-link {{ request()->routeIs('main-dashboard') ? 'active' : '' }}"
+                       href="{{ route('main-dashboard') }}">Beranda</a>
+
                     <a class="nav-link {{ request()->routeIs('children.*') ? 'active' : '' }}"
                        href="{{ route('children.index') }}">Balita</a>
 
