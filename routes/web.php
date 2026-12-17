@@ -37,12 +37,9 @@ Route::middleware('auth')->group(function () {
     // CRUD Data Imunisasi
     Route::resource('immunizations', ImmunizationController::class);
 
-<<<<<<< HEAD
 
 // ---- Dashboard utama (Anggota 4 + Anggota 1) ----
 Route::get('/beranda', \App\Http\Controllers\MainDashboardController::class)->name('main-dashboard');
-=======
     // ---- Konsultasi Bidan ----
     Route::resource('consultations', ConsultationController::class);
 });
->>>>>>> 902a0866ad81a746a45dd93eb2d449a2a1d28c96

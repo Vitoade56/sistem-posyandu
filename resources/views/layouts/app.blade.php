@@ -10,7 +10,7 @@
 
     <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
         <div class="container">
-<<<<<<< HEAD
+
             <a class="navbar-brand" href="{{ route('children.index') }}">Posyandu – Data Balita</a>
             <div class="navbar-nav flex-row gap-3 me-auto ms-4">
                 <a class="nav-link {{ request()->routeIs('main-dashboard') ? 'active' : '' }}" href="{{ route('main-dashboard') }}">Beranda</a>
@@ -18,8 +18,7 @@
                 <a class="nav-link {{ request()->routeIs('growth-records.dashboard') ? 'active' : '' }}" href="{{ route('growth-records.dashboard') }}">Dashboard Gizi</a>
                 <a class="nav-link {{ request()->routeIs('growth-records.index', 'growth-records.create', 'growth-records.edit', 'growth-records.show', 'growth-records.history') ? 'active' : '' }}" href="{{ route('growth-records.index') }}">Pemeriksaan</a>
                 <a class="nav-link {{ request()->routeIs('immunizations.*') ? 'active' : '' }}" href="{{ route('immunizations.index') }}">Imunisasi</a>
-=======
-            <a class="navbar-brand" href="{{ route('children.index') }}">
+                <a class="navbar-brand" href="{{ route('children.index') }}">
                 PosyanduCare
             </a>
 
@@ -63,7 +62,6 @@
                         </form>
                     </div>
                 @endauth
->>>>>>> 902a0866ad81a746a45dd93eb2d449a2a1d28c96
             </div>
         </div>
     </nav>
