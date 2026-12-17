@@ -21,6 +21,9 @@
 
             <div class="collapse navbar-collapse" id="navbarMenu">
                 <div class="navbar-nav me-auto gap-lg-2">
+                    <a class="nav-link {{ request()->routeIs('main-dashboard') ? 'active' : '' }}"
+                       href="{{ route('main-dashboard') }}">Beranda</a>
+
                     <a class="nav-link {{ request()->routeIs('children.*') ? 'active' : '' }}"
                        href="{{ route('children.index') }}">Balita</a>
 
