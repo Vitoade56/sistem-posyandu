@@ -3,14 +3,12 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ChildController;
 use App\Http\Controllers\ImmunizationController;
+use App\Http\Controllers\ConsultationController;
 
 // Halaman utama
 Route::get('/', function () {
     return redirect()->route('children.index');
 });
-
-
-
 
 // ---- Monitoring Gizi Balita (Anggota 2) ----
 Route::prefix('gizi')->group(function () {
@@ -25,3 +23,5 @@ Route::resource('children', ChildController::class);
 // CRUD Data Imunisasi
 Route::resource('immunizations', ImmunizationController::class);
 
+// ---- Konsultasi Bidan (Anggota 4) ----
+Route::resource('consultations', ConsultationController::class);
